@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Isolation Forest Anomaly Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 Anomaly Detection System</h1>
+            <p>Interactive Isolation Forest Machine Learning Dashboard</p>
+        </header>
+
+        <section class="panel">
+            <h2>Upload Dataset</h2>
+            <p>Upload a CSV file containing at least two numeric columns.</p>
+            <a class="sample-link" href="/sample">Download Example Dataset</a>
+
+            <form id="uploadForm">
+                <input type="file" id="csvFile" name="file" accept=".csv" required>
+
+                <div class="controls">
+                    <div>
+                        <label for="contamination">Contamination: <span id="contValue">0.05</span></label>
+                        <input type="range" id="contamination" min="0.01" max="0.30" step="0.01" value="0.05">
+                    </div>
+
+                    <div>
+                        <label for="estimators">Number of Estimators: <span id="estValue">100</span></label>
+                        <input type="range" id="estimators" min="10" max="500" step="10" value="100">
+                    </div>
+                </div>
+
+                <button type="submit" id="detectBtn">Detect Anomalies</button>
+            </form>
+            <p id="message"></p>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <h3>Total Records</h3>
+                <p id="totalCount">-</p>
+            </div>
+            <div class="stat-card">
+                <h3>Normal Records</h3>
+                <p id="normalCount">-</p>
+            </div>
+            <div class="stat-card anomaly-card">
+                <h3>Anomalies</h3>
+                <p id="anomalyCount">-</p>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Detected Anomalies Visualization</h2>
+            <div id="chart"></div>
+        </section>
+
+        <section class="panel">
+            <h2>Detection Results</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature X</th>
+                            <th>Feature Y</th>
+                            <th>Status</th>
+                            <th>Anomaly Score</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody">
+                        <tr><td colspan="4">Upload a dataset to see results.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
